@@ -179,6 +179,10 @@ class Controller(private val app: Application, val store: Store, val health: Hea
     /** Pulls heart rate, calories and the matching watch workout for one finished workout. */
     suspend fun refreshWorkoutFromWatch(id: String, quiet: Boolean = true) {
         val st = _health.value
+        if (!store.value.settings.healthHr) {
+            if (!quiet) say("Heart rate for workouts is off in Settings")
+            return
+        }
         if (st.status != Health.Status.AVAILABLE || !st.has(Health.HEART_RATE)) {
             if (!quiet) say("Connect your watch data first (Watch tab)")
             return

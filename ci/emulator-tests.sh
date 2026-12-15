@@ -14,6 +14,10 @@ find app/build/outputs/androidTest-results -name '*.xml' -exec cp {} ci-out/ \; 
 echo "=== release smoke test" | tee ci-out/release-smoke.txt
 ./gradlew :app:assembleRelease --no-daemon 2>&1 | tail -3 | tee -a ci-out/release-smoke.txt
 adb logcat -c || true
+# The CI emulator's own launcher sometimes shows "isn't responding"; hide such system dialogs.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell input keyevent KEYCODE_HOME || true
+sleep 2
 adb install -r app/build/outputs/apk/release/app-release.apk 2>&1 | tee -a ci-out/release-smoke.txt
 adb shell pm grant com.shreyas.jim android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 adb shell am start -W -n com.shreyas.jim/.MainActivity 2>&1 | tee -a ci-out/release-smoke.txt
