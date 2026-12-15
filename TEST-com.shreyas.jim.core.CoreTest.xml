@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.shreyas.jim.core.CoreTest" tests="31" skipped="0" failures="0" errors="0" timestamp="2026-12-15T00:45:21.019Z" hostname="runnervm5g69j" time="0.427">
+  <properties/>
+  <testcase name="oldBackupWithMissingFieldsStillOpens" classname="com.shreyas.jim.core.CoreTest" time="0.022"/>
+  <testcase name="downsampleKeepsThePointCountDown" classname="com.shreyas.jim.core.CoreTest" time="0.016"/>
+  <testcase name="suggestsSameWeightWhenNotEverySetHitTheTop" classname="com.shreyas.jim.core.CoreTest" time="0.016"/>
+  <testcase name="demoDataLooksReal" classname="com.shreyas.jim.core.CoreTest" time="0.108"/>
+  <testcase name="plates" classname="com.shreyas.jim.core.CoreTest" time="0.004"/>
+  <testcase name="overnightLowIgnoresASingleDropout" classname="com.shreyas.jim.core.CoreTest" time="0.001"/>
+  <testcase name="suggestsMoreWeightWhenEverySetHitTheTop" classname="com.shreyas.jim.core.CoreTest" time="0.013"/>
+  <testcase name="setTimesFollowTheRestTimer" classname="com.shreyas.jim.core.CoreTest" time="0.002"/>
+  <testcase name="startingARoutineFillsInTheSuggestion" classname="com.shreyas.jim.core.CoreTest" time="0.01"/>
+  <testcase name="estimatedOneRepMax" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="lowerBodyBarbellJumpsFiveKilos" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="formatting" classname="com.shreyas.jim.core.CoreTest" time="0.007"/>
+  <testcase name="backupRoundTripKeepsEverything" classname="com.shreyas.jim.core.CoreTest" time="0.169"/>
+  <testcase name="personalRecordsAreFoundInOrder" classname="com.shreyas.jim.core.CoreTest" time="0.006"/>
+  <testcase name="streakCountsFullWeeksAndAWeekInProgress" classname="com.shreyas.jim.core.CoreTest" time="0.009"/>
+  <testcase name="libraryIdsAreUniqueAndTemplatesUseRealExercises" classname="com.shreyas.jim.core.CoreTest" time="0.008"/>
+  <testcase name="bodyChangeComparesWithTheReadingBeforeTheCutoff" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="exerciseTrendIsOnePointPerSession" classname="com.shreyas.jim.core.CoreTest" time="0.001"/>
+  <testcase name="setsPerMuscleCountHelpersAsHalf" classname="com.shreyas.jim.core.CoreTest" time="0.001"/>
+  <testcase name="bodyweightExercisesProgressByReps" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="sparseReadingsFallBackToNearbyOnes" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="finishKeepsOnlyDoneSets" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="backupRejectsOtherFiles" classname="com.shreyas.jim.core.CoreTest" time="0.006"/>
+  <testcase name="endRestIgnoresAnOutdatedTimer" classname="com.shreyas.jim.core.CoreTest" time="0.001"/>
+  <testcase name="heartRatePerSetUsesTheSetWindow" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="noRecordsOnTheFirstEverSession" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="csvHasARowPerDoneSet" classname="com.shreyas.jim.core.CoreTest" time="0.009"/>
+  <testcase name="firstRunSetsUpTheFiveDaySplitOnWeekdays" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="zonesAndSummary" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <testcase name="warmupsAreIgnoredForSuggestions" classname="com.shreyas.jim.core.CoreTest" time="0.001"/>
+  <testcase name="finishingLongAfterTheLastSetEndsSoonAfterIt" classname="com.shreyas.jim.core.CoreTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
