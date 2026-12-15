@@ -429,8 +429,8 @@ private fun SetRow(
 
 @Composable
 private fun RestBar(rest: RestTimer, now: Long, c: Controller) {
-    val left = (rest.endsAt - now).coerceAtLeast(0)
     val total = (rest.endsAt - rest.startedAt).coerceAtLeast(1)
+    val left = (rest.endsAt - now).coerceIn(0, total)
     // Backup in case the background service isn't running: clear a finished rest quietly.
     LaunchedEffect(rest.id, left == 0L) {
         if (left == 0L) {

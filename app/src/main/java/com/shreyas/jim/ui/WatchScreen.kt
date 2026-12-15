@@ -174,7 +174,9 @@ fun WatchScreen(data: AppData, health: Controller.HealthState, syncing: Boolean,
         }
 
         // ---- watch workouts ----
-        val ww = w?.workouts.orEmpty()
+        // Watch recordings already matched to a JIM workout show up there instead.
+        val linked = data.workouts.mapNotNull { it.watchSessionId }.toSet()
+        val ww = w?.workouts.orEmpty().filter { it.id !in linked }
         if (ww.isNotEmpty()) {
             item { SectionHeader("Workouts your watch recorded") }
             items(ww.take(15), key = { "ww-" + it.id }) { WatchWorkoutRow(it) }
