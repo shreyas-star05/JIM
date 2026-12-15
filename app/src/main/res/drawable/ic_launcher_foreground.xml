@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A volt-green dumbbell with a heartbeat across the bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#D4FF3A" android:pathData="M31,45 h5 v18 h-5 z" />
+    <path android:fillColor="#D4FF3A" android:pathData="M36.5,39 h5.5 v30 h-5.5 z" />
+    <path android:fillColor="#D4FF3A" android:pathData="M66,39 h5.5 v30 h-5.5 z" />
+    <path android:fillColor="#D4FF3A" android:pathData="M72,45 h5 v18 h-5 z" />
+    <path
+        android:pathData="M42,54 h6 l3,-7 l4,14 l3,-7 h8"
+        android:strokeColor="#D4FF3A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
