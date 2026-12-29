@@ -10,6 +10,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
@@ -78,6 +79,70 @@ class JimTest {
     private fun loadDemo() {
         rule.runOnUiThread { app.store.replace(Demo.data(System.currentTimeMillis(), ZoneId.systemDefault())) }
         rule.waitForIdle()
+    }
+
+    /** The 3D view is drawn on its own surface, which only a picture of the whole screen shows. */
+    private fun screen(name: String) {
+        rule.waitForIdle()
+        Thread.sleep(2500)
+        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val dir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")?.let { File(it) } ?: ctx.getExternalFilesDir("screens")!!
+        dir.mkdirs()
+        File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test
+    fun seeFormEverywhere() {
+        loadDemo()
+        click("tab-plan")
+        rule.onNodeWithTag("plan").performScrollToNode(hasTestTag("routine-Chest"))
+        click("routine-Chest")
+        click("plan-form-0")
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("form-player").fetchSemanticsNodes().isNotEmpty() }
+        rule.mainClock.autoAdvance = true
+        screen("30-form-bench")
+        click("form-speed-1")
+        click("form-mistake-0")
+        screen("31-form-mistake")
+        click("form-wrong-1")
+        screen("32-form-right")
+        click("form-mistake-0")
+        click("form-muscle-0")
+        screen("33-form-one-muscle")
+        click("form-play")
+        click("form-back")
+        shot("34-plan-with-form")
+        click("start-routine")
+        shot("35-workout-with-form")
+        click("form-1")
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("form-player").fetchSemanticsNodes().isNotEmpty() }
+        screen("36-form-from-workout")
+        click("form-back")
+        assertNotNull("the workout is still running", app.store.value.active)
+        rule.onNodeWithTag("workout-list").performScrollToNode(hasTestTag("workout-add-exercise"))
+        click("workout-add-exercise")
+        rule.onNodeWithTag("exercise-search").performTextInput("hack squat")
+        rule.waitForIdle()
+        click("pick-form-hack_squat")
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("form-player").fetchSemanticsNodes().isNotEmpty() }
+        screen("37-form-from-picker")
+        rule.onAllNodesWithTag("form-back").onFirst().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("exercise-search").assertExists()
+    }
+
+    /** Every exercise JIM lists has its demo's files in the app, or has no button. */
+    @Test
+    fun everyDemoOpens() {
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val with = com.shreyas.jim.core.Library.all.filter { com.shreyas.jim.data.Forms.has(ctx, it.id) }
+        assertEquals(100, with.size)
+        for (e in with) {
+            val demo = com.shreyas.jim.data.Forms.demo(ctx, e.id)
+            assertNotNull(e.id, demo)
+            for (f in listOf("clips/${demo!!.id}-male.bin")) ctx.assets.open("form/$f").use { assertTrue(e.id, it.read() == 'T'.code) }
+        }
     }
 
     @Test

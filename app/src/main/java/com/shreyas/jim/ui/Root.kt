@@ -70,6 +70,7 @@ sealed interface Screen {
     data class EditRoutine(val id: String) : Screen
     data class WorkoutDetail(val id: String, val justFinished: Boolean = false) : Screen
     data class ExerciseDetail(val id: String) : Screen
+    data class Form(val id: String) : Screen
 }
 
 /** Navigation and the few actions that need the activity (permission prompts). */
@@ -187,6 +188,7 @@ fun Root(c: Controller, openWorkout: StateFlow<Int>, showPrivacy: StateFlow<Bool
                 is Screen.EditRoutine -> RoutineEditor(s.id, data, c, nav)
                 is Screen.WorkoutDetail -> WorkoutDetailScreen(s.id, s.justFinished, data, health, c, nav)
                 is Screen.ExerciseDetail -> ExerciseDetailScreen(s.id, data, nav)
+                is Screen.Form -> FormScreen(s.id, data, nav)
             }
         }
     }

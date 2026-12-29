@@ -215,6 +215,7 @@ fun ExerciseDetailScreen(id: String, data: AppData, nav: Nav) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { Text("${e.primary.label}" + (if (e.secondary.isNotEmpty()) " + " + e.secondary.joinToString { it.label } else "") + " · ${e.equipment.label}", color = Jim.dim) }
+            item { SeeForm(id, "detail-form") { nav.go(Screen.Form(id)) } }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     when (e.tracking) {

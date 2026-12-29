@@ -124,6 +124,7 @@ fun WorkoutScreen(data: AppData, c: Controller, nav: Nav) {
                     onPlates = { platesKg = it },
                     onRest = { restFor = exIdx },
                     onHistory = { nav.go(Screen.ExerciseDetail(x.exerciseId)) },
+                    onForm = { nav.go(Screen.Form(x.exerciseId)) },
                 )
             }
             item {
@@ -241,6 +242,7 @@ private fun ExerciseBlock(
     onPlates: (Double) -> Unit,
     onRest: () -> Unit,
     onHistory: () -> Unit,
+    onForm: () -> Unit,
 ) {
     val e = data.exercise(x.exerciseId)
     val tracking = e?.tracking ?: Tracking.WEIGHT_REPS
@@ -265,6 +267,7 @@ private fun ExerciseBlock(
                     modifier = Modifier.clickable(onClick = onRest),
                 )
             }
+            SeeForm(x.exerciseId, "form-$exIdx", onClick = onForm)
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "Exercise options", tint = Jim.dim) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

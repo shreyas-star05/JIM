@@ -219,6 +219,7 @@ fun RoutineEditor(id: String, data: AppData, c: Controller, nav: Nav) {
                         Column(Modifier.weight(1f)) {
                             Text(e?.name ?: p.exerciseId, style = MaterialTheme.typography.titleMedium, color = Jim.text)
                             if (e != null) Text("${e.primary.label} · ${e.equipment.label}", style = MaterialTheme.typography.bodySmall, color = Jim.dim)
+                            SeeForm(p.exerciseId, "plan-form-$i", Modifier.padding(top = 6.dp)) { nav.go(Screen.Form(p.exerciseId)) }
                         }
                         IconButton(onClick = {
                             if (i > 0) save(routine.copy(exercises = routine.exercises.toMutableList().apply { add(i - 1, removeAt(i)) }))

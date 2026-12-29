@@ -25,7 +25,7 @@ import com.shreyas.jim.core.Muscle.SHOULDERS
 import com.shreyas.jim.core.Muscle.TRAPS
 import com.shreyas.jim.core.Muscle.TRICEPS
 
-/** The built-in exercises: what a typical Indian commercial gym has. Text only, no media. */
+/** The built-in exercises: what a typical Indian commercial gym has. Their 3D demos are matched in tools/forms.py. */
 object Library {
 
     private fun ex(

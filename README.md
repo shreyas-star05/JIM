@@ -22,11 +22,16 @@ Your watch syncs to Samsung Health, Samsung Health shares with Health Connect, a
 
 - **Plan:** routines with sets, rep range and rest; a weekly schedule. Starts with a 5-day split (Chest, Back, Legs, Shoulders, Arms on Mon–Fri). Push/Pull/Legs, Upper/Lower and Full Body are one tap away.
 - **Workout:** last session's numbers next to every set, a suggestion for each exercise (double progression: hit the top of the rep range on every set, then add the smallest plate), warm-up/drop/failure sets, rest timer in the notification shade, PR badges, plate calculator.
+- **See form:** a 3D demo for 100 of the 101 built-in exercises, in your plan, while you add an exercise and during a workout. Turn it, slow it down, look at one muscle, and compare 2–3 common mistakes with the right form. It's all inside the app, so it works without internet.
 - **From the watch:** heart rate per set and per workout, zones, calories, watch-recorded workouts (walks, runs…), steps, sleep with stages, overnight low heart rate, blood oxygen, VO2 max, weight, body fat, BMR, BMI.
 - **Progress:** estimated 1-rep max over time for every exercise, weekly sets per muscle, workouts per week against your goal, streaks, a training calendar.
 - **Your data:** stored only on the phone. Back up to a JSON file, restore it, or export every set as CSV.
 
 Not available: stress, energy score and skin temperature. Samsung Health doesn't share those with other apps.
+
+## 3D demos
+
+The movements, the player and the body come from [talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises) by Mustafa Cihat Aykaş, and the gym machines from [gym3d](https://github.com/devteamdrew/gym3d) by devteamdrew, both under the MIT licence. `tools/forms.py` says which demo each exercise uses and copies the files.
 
 ## Building
 

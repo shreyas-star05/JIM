@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -68,6 +69,7 @@ fun ExercisePicker(data: AppData, c: Controller, onPick: (String) -> Unit, onDis
     val all = remember(data.customExercises) { data.allExercises() }
     val recent = remember(data.workouts) { Stats.exercisesDone(data.workouts).take(8).mapNotNull { data.exercise(it.first) } }
     val results = remember(query, muscle, all) { Library.search(all, query, muscle) }
+    var form by remember { mutableStateOf<Exercise?>(null) }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = Jim.bg) {
@@ -101,10 +103,10 @@ fun ExercisePicker(data: AppData, c: Controller, onPick: (String) -> Unit, onDis
                 LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (query.isBlank() && muscle == null && recent.isNotEmpty()) {
                         item { SectionHeader("Recent") }
-                        items(recent, key = { "r-" + it.id }) { e -> ExerciseRow(e) { onPick(e.id) } }
+                        items(recent, key = { "r-" + it.id }) { e -> ExerciseRow(e, onForm = { form = e }) { onPick(e.id) } }
                         item { SectionHeader("All exercises") }
                     }
-                    items(results, key = { "a-" + it.id }) { e -> ExerciseRow(e) { onPick(e.id) } }
+                    items(results, key = { "a-" + it.id }) { e -> ExerciseRow(e, onForm = { form = e }) { onPick(e.id) } }
                     if (results.isEmpty()) {
                         item {
                             EmptyState(Icons.Rounded.Search, "Nothing found", "Make it a custom exercise instead.", "Create \"${query.trim()}\"") { creating = true }
@@ -115,6 +117,7 @@ fun ExercisePicker(data: AppData, c: Controller, onPick: (String) -> Unit, onDis
         }
     }
 
+    form?.let { e -> FormDialog(e.id, e.name) { form = null } }
     if (creating) {
         CustomExerciseDialog(
             initialName = query.trim(),
@@ -125,7 +128,7 @@ fun ExercisePicker(data: AppData, c: Controller, onPick: (String) -> Unit, onDis
 }
 
 @Composable
-private fun ExerciseRow(e: Exercise, onClick: () -> Unit) {
+private fun ExerciseRow(e: Exercise, onForm: () -> Unit, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Jim.card).clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp).testTag("pick-${e.id}"),
@@ -135,6 +138,8 @@ private fun ExerciseRow(e: Exercise, onClick: () -> Unit) {
             Text(e.name, style = MaterialTheme.typography.bodyLarge, color = Jim.text)
             Text("${e.primary.label} · ${e.equipment.label}" + if (e.custom) " · custom" else "", style = MaterialTheme.typography.bodySmall, color = Jim.dim)
         }
+        SeeForm(e.id, "pick-form-${e.id}", onClick = onForm)
+        Spacer(Modifier.width(10.dp))
         Icon(Icons.Rounded.Add, null, tint = Jim.volt)
     }
 }

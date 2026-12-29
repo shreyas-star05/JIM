@@ -33,7 +33,9 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk JIM.apk
           ls -la JIM.apk
 
+      # a spare copy only: a full storage quota must not stop the build
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: JIM-apk
           path: JIM.apk
@@ -56,8 +58,8 @@ jobs:
         if: contains(github.event.head_commit.message, '[release]')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: JIM 1.0.${{ github.run_number }}
+          tag_name: v1.1.${{ github.run_number }}
+          name: JIM 1.1.${{ github.run_number }}
           body: |
             Download JIM.apk on your phone and open it to install or update.
             Every release is signed with the same key, so it installs over the previous one and keeps your workouts.
