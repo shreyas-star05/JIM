@@ -1,0 +1,14 @@
+=== release smoke test
+
+BUILD SUCCESSFUL in 1m 56s
+49 actionable tasks: 47 executed, 2 up-to-date
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.shreyas.jim/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.shreyas.jim/.MainActivity
+TotalTime: 1228
+WaitTime: 1234
+Complete
+release app still running: OK
