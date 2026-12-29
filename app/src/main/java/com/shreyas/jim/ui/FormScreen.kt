@@ -177,8 +177,8 @@ private fun FormContent(id: String, name: String, keepOn: Boolean, onBack: () ->
                         Text(m.label, style = MaterialTheme.typography.bodyMedium, color = if (on) Jim.text else Jim.dim, modifier = Modifier.weight(1f))
                         Text(if (on) "Close" else "Show", style = MaterialTheme.typography.labelMedium, color = if (on) Jim.dim else Jim.volt)
                     }
+                    if (on) Segments(listOf("Wrong", "Right"), if (wrong) 0 else 1, { wrong = it == 0 }, "form-wrong")
                 }
-                if (mistake != null) Segments(listOf("Wrong", "Right"), if (wrong) 0 else 1, { wrong = it == 0 }, "form-wrong")
             }
             Text("3D by TalktoFit 3D Exercises and gym3d, MIT licence. A guide, not medical advice.", style = MaterialTheme.typography.labelSmall, color = Jim.faint)
         }
