@@ -29,9 +29,10 @@ class GraphicsTest {
             for (mode in listOf("good") + exercise.mistakes.map { it.id }) {
                 scene.skin.pose(exercise.frames / 3, mapOf("good" to 0.3f, mode to 0.7f).let { if (mode == "good") GOOD else it })
                 scene.skin.bend()
-                // The second round is for phones that move the vertices on the processor.
+                // The first round is whatever this device ends up using: a graphics card that bends the body wrongly must have been
+                // caught and replaced. The second round is for phones that move the vertices on the processor.
                 for (slow in listOf(false, true)) {
-                    body.slow = slow
+                    if (slow) body.slow = true
                     body.update()
                     assertClose("${exercise.id} $mode $slow points", scene.skin.points, read(body.points, scene.skin.spans.size), 0.0002f)
                     assertClose("${exercise.id} $mode $slow normals", scene.skin.normals, read(body.normals, scene.skin.spans.size), 0.05f)
@@ -40,6 +41,7 @@ class GraphicsTest {
             body.release()
             assertEquals(exercise.id, GL_NO_ERROR, glGetError())
         }
+        android.util.Log.i("JimTest", "graphics card bends the body " + (if (kit.wrong) "WRONGLY, so the processor does it" else "right") + ": " + glGetString(android.opengl.GLES30.GL_RENDERER))
     }
 
     private fun assertClose(what: String, expected: FloatArray, found: FloatArray, limit: Float) {

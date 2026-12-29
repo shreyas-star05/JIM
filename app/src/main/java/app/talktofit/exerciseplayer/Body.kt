@@ -1,6 +1,7 @@
 package app.talktofit.exerciseplayer
 
 import android.opengl.GLES30.*
+import kotlin.math.abs
 
 /** The skin of one clip on the graphics card. */
 internal class Body(private val skin: Skin, picture: Picture, private val kit: Kit) {
@@ -12,6 +13,9 @@ internal class Body(private val skin: Skin, picture: Picture, private val kit: K
 
         /** Phones that cannot draw into textures of floats move the vertices on the processor. */
         val floats: Boolean
+
+        /** Set when this device's graphics card has bent a body wrongly, so later clips don't try it again. */
+        var wrong = false
 
         init {
             val probe = table(1, 1, GL_RGBA32F, GL_RGBA, GL_FLOAT, null)
@@ -43,7 +47,8 @@ internal class Body(private val skin: Skin, picture: Picture, private val kit: K
     private val shape: Int
 
     /** True to move the vertices on the processor, see [Kit.floats]. */
-    var slow = !kit.floats
+    var slow = !kit.floats || kit.wrong
+    private var checked = false
 
     init {
         require(skin.jointCount <= Shaders.MAX_JOINTS) { "The rig has too many joints" }
@@ -94,9 +99,35 @@ internal class Body(private val skin: Skin, picture: Picture, private val kit: K
         glBufferSubData(GL_ARRAY_BUFFER, 0, paint.capacity(), paint)
     }
 
-    /** Moves the vertices to the pose of the skin. */
+    /**
+     * Moves the vertices to the pose of the skin. The first time, the graphics card's answer is compared with the
+     * processor's: some drivers get the bending wrong and the body comes out as splinters. Those use the processor.
+     */
     fun update() {
         if (slow) return updateSlowly()
+        updateFast()
+        if (checked) return
+        checked = true
+        if (!right()) {
+            kit.wrong = true
+            slow = true
+            updateSlowly()
+        }
+    }
+
+    /** Whether the points on the graphics card are where the processor puts them, give or take 2 mm. */
+    private fun right(): Boolean {
+        skin.bend()
+        val data = direct(16 * Shaders.SKIN_WIDTH * height)
+        glBindFramebuffer(GL_FRAMEBUFFER, pointsTarget)
+        glReadPixels(0, 0, Shaders.SKIN_WIDTH, height, GL_RGBA, GL_FLOAT, data)
+        glBindFramebuffer(GL_FRAMEBUFFER, 0)
+        if (glGetError() != GL_NO_ERROR) return false
+        val far = skin.points.indices.count { !(abs(skin.points[it] - data.getFloat(16 * (it / 3) + 4 * (it % 3))) < 0.002f) }
+        return far <= skin.points.size / 500
+    }
+
+    private fun updateFast() {
         glDisable(GL_DEPTH_TEST)
         glDisable(GL_BLEND)
         glViewport(0, 0, Shaders.SKIN_WIDTH, height)
